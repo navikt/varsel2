@@ -187,6 +187,14 @@ public abstract class AbstractConsumerJmsTest {
 						.withBodyFile("digdir/dki-digipost-happy.json")));
 	}
 
+	public void stubDigdirLessHappy() {
+		stubFor(post("/digdir-krr-proxy/rest/v1/personer?inkluderSikkerDigitalPost=true")
+			.willReturn(aResponse()
+				.withStatus(OK.value())
+				.withHeader(CONTENT_TYPE, APPLICATION_JSON_VALUE)
+				.withBodyFile("digdir/dki-digipost-missing-information.json")));
+	}
+
 	public void stubPdl() {
 		stubFor(post("/pdl")
 				.willReturn(aResponse()
