@@ -12,16 +12,16 @@ import static java.time.Duration.ofSeconds;
 public class RestClientConfig {
 
 	@Bean
-	public RestClient restClientTexas(NaisTexasConsumer naisTexasConsumer) {
-		return RestClient.builder()
+	public RestClient restClientTexas(NaisTexasConsumer naisTexasConsumer, RestClient.Builder builder) {
+		return builder
 				.requestFactory(jdkClientHttpRequestFactory())
 				.requestInterceptor(new NaisTexasRequestInterceptor(naisTexasConsumer))
 				.build();
 	}
 
 	@Bean
-	public RestClient restClient() {
-		return RestClient.builder()
+	public RestClient restClient(RestClient.Builder builder) {
+		return builder
 				.requestFactory(jdkClientHttpRequestFactory())
 				.build();
 	}
